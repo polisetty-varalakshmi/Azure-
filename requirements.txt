@@ -1,4 +1,4 @@
 streamlit
-scilit-learn
+scikit-learn
 pandas
 joblib

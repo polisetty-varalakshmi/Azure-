@@ -31,21 +31,21 @@ if st.button("Predict Survival", type="primary"):
 
     input_data = {
         'pclass': pclass,
+        'sex': 0 if sex == "male" else 1,  # Swap 0 and 1 if you mapped male=1 in your notebook
         'age': age,
         'sibsp': sibsp,
         'parch': parch,
         'fare': fare,
         'adult_male': is_adult_male,
         'alone': is_alone,
-        'sex_male': sex == "male",
-        'embarked_Q': embarked == "Queenstown",
-        'embarked_S': embarked == "Southampton",
-        'who_man': (sex == "male" and age >= 16),
-        'who_woman': (sex == "female" and age >= 16)
+        'embark_town_Queenstown': 1 if embarked == "Queenstown" else 0,
+        'embark_town_Southampton': 1 if embarked == "Southampton" else 0,
+        'who_man': 1 if (sex == "male" and age >= 16) else 0,
+        'who_woman': 1 if (sex == "female" and age >= 16) else 0
     }
 
-    # Match exact training order
-    input_df = pd.DataFrame([input_data])[model_features]
+    # Match exact training columns and order safely
+    input_df = pd.DataFrame([input_data]).reindex(columns=model_features, fill_value=0)
 
     prediction = model.predict(input_df)[0]
     prob_survived = model.predict_proba(input_df)[0][1]
